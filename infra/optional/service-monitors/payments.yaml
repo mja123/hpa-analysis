@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: payments-service-monitor
+  labels:
+    app: payments-service
+    namespace: backend
+    tier: backend
+spec:
+  selector:
+    matchLabels:
+      app: payments-service
+  endpoints:
+  - port: payments-service

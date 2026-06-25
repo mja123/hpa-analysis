@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cart-service-monitor
+  labels:
+    app: cart-service
+    namespace: backend
+    tier: backend
+spec:
+  selector:
+    matchLabels:
+      app: cart-service
+  endpoints:
+  - port: cart-service

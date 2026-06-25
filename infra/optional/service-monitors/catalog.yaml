@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: catalog-service-monitor
+  labels:
+    app: catalog-service
+    namespace: backend
+    tier: backend
+spec:
+  selector:
+    matchLabels:
+      app: catalog-service
+  endpoints:
+  - port: catalog-service
